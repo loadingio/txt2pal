@@ -1,123 +1,127 @@
 # txt2pal
 
-微型文字轉色盤模型：輸入英文短文字，在瀏覽器離線輸出 5 色 HEX。推論是純 JS、無相依套件，模型權重 3.6 MB ( fp16 )，單次推論約 0.1 ms。
+English | [中文](README.zh.md)
 
-Demo：https://loadingio.github.io/txt2pal/
+![txt2pal demo](img/screenshot.png)
+
+A tiny text-to-palette model: give it a short English phrase and it returns 5 HEX colors, fully offline in the browser. Inference is plain JavaScript with no dependencies; the weights are 3.6 MB (fp16) and one inference takes about 0.1 ms.
+
+Demo: https://loadingio.github.io/txt2pal/
 
 
-## 使用
+## Usage
 
-`dist/` 下是可直接使用的推論程式與模型：
+`dist/` contains the inference code and the model:
 
- - `dist/index.js` — 推論程式，瀏覽器下為全域 `txt2pal`，Node 下為 `module.exports`
- - `dist/model/mlp-v2-color5.json` — 設定、詞彙表與權重索引
- - `dist/model/mlp-v2-color5.bin` — fp16 權重
+ - `dist/index.js` — inference code; exposes a global `txt2pal` in the browser and `module.exports` in Node
+ - `dist/model/ldio-txt2pal-v1.json` — config, vocabulary and tensor offsets
+ - `dist/model/ldio-txt2pal-v1.bin` — fp16 weights
 
-範例：
+Example:
 
     <script src="dist/index.js"></script>
     <script>
-    txt2pal.load("dist/model/mlp-v2-color5").then(function(m) {
-      m.generate("quiet autumn morning in kyoto");   // ["#RRGGBB", ...] 5 色
-      m.generate("forest", {sample: true});          // 依機率抽一組, 用於重抽
-      m.candidates("forest");                        // 全部 8 組候選 [{palette, prob, chroma, score}]
+    txt2pal.load("dist/model/ldio-txt2pal-v1").then(function(m) {
+      m.generate("quiet autumn morning in kyoto");   // ["#RRGGBB", ...] 5 colors
+      m.generate("forest", {sample: true});          // sample by probability, for rerolls
+      m.candidates("forest");                        // all 8 candidates [{palette, prob, chroma, score}]
     });
     </script>
 
-`load` 會讀取 `<base>.json` 與 `<base>.bin` 兩個檔案。
+`load` fetches `<base>.json` and `<base>.bin`.
 
 
-## 模型
+## Model
 
- - 文字編碼採 fastText 式做法：單字 ( 訓練集詞頻 >= 2 ) 加上字元 3–5 gram ( FNV-1a 雜湊到 8,192 個 bucket )，取 embedding 平均。沒看過的字也能靠 n-gram 得到向量。
- - 之後接兩層 MLP ( GELU, hidden 256 )，輸出 8 組候選色盤 ( 每組 5 色，OKLab ) 與 8 個機率 logit。
- - 輸出選組：分數 = 機率 × 平均彩度^0.5。只看機率時，常選到灰濁的平均解。
- - 參數約 181 萬，匯出為 fp16。
-
-
-## 訓練方式
-
- - Loss：每組候選先與目標做排列不變的配對 ( 窮舉 5! 種順序，取最小平方距離 )。
- - 只對最接近目標的那組計算 ( winner-take-all )，讓各組學到不同的合理色盤，避免平均成灰色。
- - 另加 0.05 倍全組平均，避免有組閒置；再加 0.1 倍 cross-entropy，讓機率頭預測哪組會勝出。
- - 資料依提詞分組切分 train / val / test ( 80 / 10 / 10 )，同一提詞的多張圖不會跨組。
- - 評估指標是配對距離：最佳一對一配對後的平均 OKLab 距離，越小越好。
- - baseline 有兩個：訓練集平均色盤，與 TF-IDF 最近鄰檢索。
-
-目前模型 `mlp-v2-color5` 在測試集上的結果：
-
- - 整體：0.138 ( 平均色盤 0.170，最近鄰 0.148 )
- - 含明確顏色詞的提詞：0.146 ( 最近鄰 0.157 )
- - 模型加大一倍沒有改善，目前瓶頸在資料與方法。
- - 已知弱點：顏色詞組合 ( 如 navy and gold 缺少藏青 )、膚色類詞偏暗偏綠。
-
-各版本的詳細結果與分析見 `report.md`，調研見 `research.md`。
+ - Text encoding is fastText-style: words (frequency >= 2 in the training set) plus character 3–5 grams hashed into 8,192 buckets with FNV-1a, averaged over their embeddings. Unseen words still get a vector from their n-grams.
+ - A 2-layer MLP (GELU, hidden 256) outputs 8 candidate palettes (5 OKLab colors each) and 8 probability logits.
+ - Selection: score = probability × mean chroma^0.5. Picking by probability alone tends to choose a dull, grayish average palette.
+ - About 1.81M parameters, exported as fp16.
 
 
-## 資料來源
+## Training
 
- - DiffusionDB 2M ( CC0 ) — Stable Diffusion 生成圖與對應提詞，取前 110 包共 11 萬張。
-   - 用 salient-v2 萃取器從圖片取 5 色：OKLab K-means，偏重彩度與畫面中心，並保持色彩間最小距離。
-   - 提詞清理：切掉 "by <藝術家>"、移除畫質詞，最多保留 3 段。
-   - 保留 NSFW 資料，避免膚色等類別缺資料；輸出只是色盤，不涉及內容生成。
-   - SD safety checker 處理過的圖多為模糊，對色盤影響小，予以保留並標記 `blurred`；3 張純黑圖排除。
- - 明確顏色詞資料 — 1,500 個含顏色詞的提詞 ( 如 "neon pink and teal" )，由本機 LLM ( qwen3.5:35b ) 各產生 2 組色盤，共 2,997 組。訓練時加權 5 倍。
- - 本機生圖 ( 小量，300 張 ) — 結構化抽樣提詞，用本機圖像模型生成後萃取色盤，與 LLM 色盤對照。
+ - Loss: each candidate is matched to the target palette order-invariantly (all 5! orderings, minimum squared distance).
+ - Only the closest candidate is trained (winner-take-all), so candidates learn different plausible palettes instead of averaging into gray.
+ - Plus 0.05 × the mean over all candidates so none stays idle, and 0.1 × cross-entropy so the probability head predicts the winner.
+ - Train / val / test split 80 / 10 / 10, grouped by prompt so multiple images of one prompt never cross splits.
+ - Metric: matched distance, the mean OKLab distance after optimal one-to-one matching. Lower is better.
+ - Baselines: the mean training palette, and TF-IDF nearest-neighbor retrieval.
 
-處理後的資料集：train 90,042、val 11,110、test 11,405 筆。原始資料與萃取結果不放進 repo。
+Test results of the current model `ldio-txt2pal-v1` (experiment name `mlp-v2-color5`, see `report.md`):
+
+ - Overall: 0.138 (mean palette 0.170, nearest neighbor 0.148)
+ - Prompts with explicit color words: 0.146 (nearest neighbor 0.157)
+ - Doubling the model size did not help; the bottleneck is data and method.
+ - Known weaknesses: color-word combinations (e.g. "navy and gold" lacks navy) and skin-tone words come out too dark and greenish.
+
+Detailed results are in `report.md` and background research in `research.md` (both in Chinese).
 
 
-## 重現
+## Data sources
 
-環境：
+ - DiffusionDB 2M (CC0) — Stable Diffusion images with their prompts; the first 110 parts, 110,000 images.
+   - Palettes are extracted with the salient-v2 extractor: OKLab K-means weighted toward chroma and the image center, with a minimum distance between colors.
+   - Prompt cleaning: cut "by <artist>", strip quality keywords, keep at most 3 segments.
+   - NSFW data is kept so categories such as skin tones are not missing; the output is only a palette.
+   - Images altered by the SD safety checker are mostly blurred, which barely affects the palette; they are kept and flagged `blurred`. 3 fully black images are excluded.
+ - Explicit color data — 1,500 prompts containing color words (e.g. "neon pink and teal"), 2 palettes each from a local LLM (qwen3.5:35b), 2,997 in total, weighted 5× in training.
+ - Local image generation (small, 300 images) — structured prompts rendered with a local image model and extracted, used for comparison with LLM palettes.
 
- - Python 3.13+ 與 uv：`uv sync`
- - Node.js：`npm install && npx fedep`
- - 顏色詞資料與本機生圖需要 Ollama ( `127.0.0.1:11434` ) 與生圖閘道；只用 DiffusionDB 訓練則不需要。
+Final dataset: train 90,042, val 11,110, test 11,405. Raw data and extracted results are not in the repo.
 
-資料與訓練：
 
-    # DiffusionDB: metadata 與第 1–110 包 ( 每包約 600 MB / 1,000 張 ), 萃取色盤
+## Reproduce
+
+Environment:
+
+ - Python 3.13+ with uv: `uv sync`
+ - Node.js: `npm install && npx fedep`
+ - Color-word data and local image generation need Ollama (`127.0.0.1:11434`) and a local image gateway; training on DiffusionDB alone does not.
+
+Data and training:
+
+    # DiffusionDB: metadata and parts 1–110 (~600 MB / 1,000 images each), extract palettes
     uv run src/ddb.py meta
     uv run src/ddb.py part $(seq 1 110) --workers 26
     uv run src/ddb.py status
 
-    # 明確顏色詞資料 ( 需 Ollama )
+    # explicit color data (needs Ollama)
     uv run src/color_prompts.py -n 1500
     uv run src/llm_palette.py --prompts data/out/prompts-color.jsonl --out data/out/llm-color.jsonl --samples 2
 
-    # 本機生圖與 LLM 對照 ( 選用 )
+    # local image generation and LLM comparison (optional)
     uv run src/prompts_gen.py -n 100
     uv run src/local_gen.py gen
     uv run src/llm_palette.py --samples 2
 
-    # 建資料集並訓練, 顏色詞資料額外重複 4 次 ( 共 5 倍 )
+    # build the dataset and train; color data repeated 4 more times (5× total)
     uv run src/build_dataset.py
     grep '"source": "llm-color"' data/out/dataset/train.jsonl > data/out/dataset/train-color.jsonl
     C=data/out/dataset/train-color.jsonl
-    uv run src/train.py --name mlp-v2-color5 --epochs 25 --extra $C $C $C $C
+    uv run src/train.py --name ldio-txt2pal-v1 --epochs 25 --extra $C $C $C $C
 
-訓練在 CPU 上約 8 分鐘。模型輸出到 `dist/model/<name>.{bin,json}`，PyTorch checkpoint 與結果到 `models/`。資料步驟都可中斷後續跑。
-
-
-## 開發
-
-    npm start          # http://localhost:3091, demo 與 QA gallery ( /qa/ )
-
- - `src/` — 資料管線與訓練 ( Python )
-   - `palette.py` — OKLab 轉換與萃取器 ( kmeans-v1、mediancut、salient-v2 )
-   - `prompt_clean.py` — DiffusionDB 提詞清理
-   - `ddb.py` — DiffusionDB 下載 ( 續傳、sha256 manifest ) 與萃取
-   - `color_prompts.py`、`prompts_gen.py`、`local_gen.py`、`llm_palette.py` — 合成資料
-   - `build_dataset.py`、`train.py` — 資料集與訓練、評估、匯出
-   - `build_qa.py` — QA gallery 資料
- - `dist/` — 推論程式與模型
- - `configs/` — 提詞抽樣維度與固定 QA 測試詞
- - `web/` — demo 與 QA gallery ( pug + 純 JS )，GitHub Pages 由 `.github/workflows/pages.yml` 建置
- - `data/schema.md` — 資料格式
- - `context/project/` — 規格、原始計畫與工作記錄
+Training takes about 8 minutes on CPU. The model is written to `dist/model/<name>.{bin,json}`, the PyTorch checkpoint and results to `models/`. All data steps can be interrupted and resumed.
 
 
-## 授權
+## Development
 
-程式碼採 MIT 授權。訓練資料 DiffusionDB 為 CC0。
+    npm start          # http://localhost:3091, demo and QA gallery (/qa/)
+
+ - `src/` — data pipeline and training (Python)
+   - `palette.py` — OKLab conversion and extractors (kmeans-v1, mediancut, salient-v2)
+   - `prompt_clean.py` — DiffusionDB prompt cleaning
+   - `ddb.py` — DiffusionDB download (resumable, sha256 manifest) and extraction
+   - `color_prompts.py`, `prompts_gen.py`, `local_gen.py`, `llm_palette.py` — synthetic data
+   - `build_dataset.py`, `train.py` — dataset, training, evaluation and export
+   - `build_qa.py` — QA gallery data
+ - `dist/` — inference code and model
+ - `configs/` — prompt sampling dimensions and fixed QA prompts
+ - `web/` — demo and QA gallery (pug + plain JS); GitHub Pages is built by `.github/workflows/pages.yml`
+ - `data/schema.md` — data format
+ - `context/project/` — spec, original plan and work logs
+
+
+## License
+
+Code is MIT licensed. The DiffusionDB training data is CC0.

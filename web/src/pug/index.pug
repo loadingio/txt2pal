@@ -1,5 +1,5 @@
 doctype html
-html
+html(lang="en")
   head
     meta(charset="utf-8")
     meta(name="viewport",content="width=device-width,initial-scale=1")
@@ -7,57 +7,165 @@ html
     link(rel="stylesheet",href="assets/lib/bootstrap/main/css/bootstrap.min.css")
     style(type="text/css"): :stylus
       body
-        background: #f7f7f5
+        background: #7ebfb9
+      .bg
+        position: fixed
+        top: 0
+        left: 0
+        right: 0
+        bottom: 0
+        z-index: -1
+        transition: opacity .8s
       .wrap
-        max-width: 720px
+        min-height: 100vh
+        display: flex
+        flex-direction: column
+        justify-content: center
+        max-width: 960px
         margin: 0 auto
         padding: 32px 16px
+      .card-main
+        background: rgba(255,255,255,.92)
+        border-radius: 12px
+        box-shadow: 0 8px 32px rgba(0,0,0,.15)
+        padding: 24px
+        max-width: 640px
+        width: 100%
+        margin: 0 auto
       .pal
         display: flex
-        height: 96px
         border-radius: 8px
         overflow: hidden
-        margin: 16px 0 4px
         > div
           flex: 1 1 0
           display: flex
           align-items: flex-end
           justify-content: center
           padding-bottom: 6px
-          font: 12px monospace
+          font: 11px monospace
           cursor: pointer
-      .cand
-        display: flex
-        height: 20px
-        border-radius: 4px
-        overflow: hidden
-        margin-top: 6px
-        cursor: pointer
+          color: transparent
+          transition: flex-grow .2s
+          &:hover
+            flex-grow: 2
+            color: var(--fg)
+      .pal-lg
+        height: 112px
+        margin: 16px 0 8px
         > div
-          flex: 1 1 0
-      .cand-row
+          font-size: 12px
+      .pal-sm
+        height: 64px
+      .tools
         display: flex
         align-items: center
-        gap: 8px
-        > .cand
+        gap: 2px
+        > .meta
           flex: 1 1 auto
-        > span
-          font: 11px monospace
+          font: 12px monospace
           color: #888
-          width: 3.5em
-          text-align: right
+      .icon-btn
+        position: relative
+        display: inline-flex
+        padding: 4px
+        border: 0
+        background: none
+        color: #666
+        cursor: pointer
+        &:hover
+          color: #000
+        &:focus
+          outline: none
+        svg
+          width: 16px
+          height: 16px
+        &::after
+          content: attr(data-tip)
+          position: absolute
+          bottom: 100%
+          right: 0
+          margin-bottom: 4px
+          padding: 2px 8px
+          border-radius: 4px
+          background: rgba(0,0,0,.8)
+          color: #fff
+          font-size: 11px
+          white-space: nowrap
+          pointer-events: none
+          opacity: 0
+          transition: opacity .15s
+        &:hover::after
+          opacity: 1
+      #info
+        position: fixed
+        right: 12px
+        bottom: 8px
+        font-size: 11px
+        color: rgba(255,255,255,.85)
+        text-shadow: 0 1px 2px rgba(0,0,0,.5)
+      .cands
+        display: grid
+        grid-template-columns: repeat(3, 1fr)
+        gap: 12px
+        margin-top: 12px
+        @media (max-width: 640px)
+          grid-template-columns: 1fr
+      .cand
+        background: rgba(255,255,255,.92)
+        border-radius: 10px
+        box-shadow: 0 4px 16px rgba(0,0,0,.1)
+        padding: 10px
+        .tools
+          margin-top: 8px
+      .gh-card
+        display: flex
+        flex-direction: column
+        align-items: center
+        justify-content: center
+        gap: 8px
+        color: #444
+        font-size: 13px
+        &:hover
+          color: #000
+          text-decoration: none
+        svg
+          width: 28px
+          height: 28px
+      .section-title
+        display: inline-block
+        align-self: center
+        background: rgba(255,255,255,.85)
+        border-radius: 12px
+        padding: 2px 12px
+        font-size: 13px
+        margin-top: 32px
   body
+    #bg0.bg(style="opacity:0")
+    #bg1.bg(style="opacity:1;background:linear-gradient(135deg, #FDE9F3, #008C86)")
     .wrap
-      h4 txt2pal
-      .text-muted.small.mb-3#info 載入中...
-      .input-group
-        input#text.form-control(placeholder="輸入文字, 如 quiet autumn morning in kyoto",value="quiet autumn morning in kyoto")
-        .input-group-append
-          button#gen.btn.btn-dark 產生
-          button#reroll.btn.btn-outline-dark 重抽
-      #main
-      .small.text-muted.mt-1 點色塊複製 HEX
-      .mt-4.small.text-muted 全部候選 ( 依機率 )
-      #cands
+      .card-main
+        h4.mb-1 txt2pal
+        .text-muted.small.mb-3 A tiny text-to-palette model (3.6 MB) that runs entirely in your browser.
+        .input-group
+          input#text.form-control(placeholder="Describe a palette, e.g. quiet autumn morning in kyoto",value="ocean")
+          .input-group-append
+            button#dice.btn.btn-outline-dark(title="Next sample prompt")
+              svg(viewBox="0 0 24 24",width="18",height="18",fill="none",stroke="currentColor",stroke-width="2",stroke-linecap="round",stroke-linejoin="round")
+                rect(x="3",y="3",width="18",height="18",rx="3")
+                circle(cx="8",cy="8",r="1.2",fill="currentColor")
+                circle(cx="16",cy="8",r="1.2",fill="currentColor")
+                circle(cx="12",cy="12",r="1.2",fill="currentColor")
+                circle(cx="8",cy="16",r="1.2",fill="currentColor")
+                circle(cx="16",cy="16",r="1.2",fill="currentColor")
+            button#gen.btn.btn-dark Generate
+            button#reroll.btn.btn-outline-dark Reroll
+        select#examples.custom-select.mt-2
+          option(value="") Try an example...
+          each t in ["forest", "ocean", "sunset", "lemon", "coffee shop", "cyberpunk city at night", "quiet autumn morning in kyoto", "trustworthy healthcare brand", "pastel spring wedding", "dark gothic cathedral", "neon pink and teal", "calm", "anger", "nostalgia", "volcanic", "snowy pine forest at dawn"]
+            option(value=t)= t
+        #main
+      .section-title All candidates, by probability
+      #cands.cands
+    #info Loading model...
     script(src="dist/index.js")
     script(src="js/demo.js")

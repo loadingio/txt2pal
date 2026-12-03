@@ -1,6 +1,6 @@
 /* 純 JS 推論: 與 src/train.py 的 Tokenizer / PaletteModel 一致, 無相依套件。
  *
- *   txt2pal.load("dist/model/mlp-v2-color5").then(function(m) {
+ *   txt2pal.load("dist/model/ldio-txt2pal-v1").then(function(m) {
  *     m.generate("quiet autumn morning in kyoto")           // 選組分數最高的一組 → ["#RRGGBB", ...]
  *     m.generate("forest", {sample: true})                  // 依機率抽一組 ( 重抽 )
  *     m.candidates("forest")                                // 全部 K 組 [{palette, prob}]
