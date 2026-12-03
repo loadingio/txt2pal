@@ -1,0 +1,21 @@
+# 固定人工 QA 提詞: 已知詞、未見組合、明確顏色、抽象情緒、膚色、OOV
+forest
+ocean
+sunset
+lemon
+coffee shop
+cyberpunk city at night
+quiet autumn morning in kyoto
+trustworthy healthcare brand
+pastel spring wedding
+dark gothic cathedral
+neon pink and teal
+navy and gold luxury
+calm
+anger
+nostalgia
+skin tone
+portrait of a woman
+nude beige fashion
+volcanic
+snowy pine forest at dawn

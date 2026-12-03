@@ -1,0 +1,13 @@
+{
+  "object": ["forest", "ocean", "desert", "coffee", "lemon", "rose garden", "lavender field", "volcano", "glacier", "candy shop", "library", "subway station", "bamboo grove", "sunflower", "jellyfish", "tea house", "neon sign", "vineyard", "coral reef", "snowy mountain", "rainy street", "autumn leaves", "cherry blossom", "old bookstore", "night market", "lighthouse", "wheat field", "pine cabin", "tropical beach", "foggy harbor"],
+  "mood": ["calm", "nostalgic", "dreamy", "energetic", "melancholic", "cozy", "mysterious", "playful", "romantic", "lonely", "joyful", "serene", "tense", "hopeful", "elegant", "rebellious", "warm", "cold"],
+  "season": ["spring", "summer", "autumn", "winter"],
+  "time": ["dawn", "morning", "noon", "golden hour", "sunset", "dusk", "midnight", "blue hour"],
+  "culture": ["Kyoto", "Tokyo", "Taipei", "Morocco", "Iceland", "Mexico", "Provence", "Santorini", "Scandinavia", "India", "Havana", "Venice"],
+  "style": ["minimalist", "retro 70s", "vintage", "cyberpunk", "art deco", "bauhaus", "pastel", "brutalist", "boho", "vaporwave", "mid-century modern", "gothic", "y2k", "earthy", "luxury"],
+  "industry": ["healthcare brand", "fintech app", "organic bakery", "children's toy store", "law firm", "yoga studio", "gaming startup", "eco-friendly packaging", "luxury hotel", "coffee roaster", "wedding invitation", "tech conference", "spa", "pet shop", "craft brewery"],
+  "abstract": ["trust", "freedom", "nostalgia", "innovation", "loneliness", "harmony", "chaos", "growth", "luxury", "purity", "danger", "wisdom", "celebration", "silence", "memory", "courage"],
+  "lightness": ["light", "dark", "muted", "bright"],
+  "saturation": ["vibrant", "desaturated", "soft", "bold"],
+  "color": ["red", "orange", "yellow", "green", "teal", "blue", "navy", "purple", "pink", "brown", "beige", "gold", "silver", "black and white", "monochrome"]
+}

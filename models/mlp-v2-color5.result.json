@@ -1,0 +1,86 @@
+{
+ "model": {
+  "top1": 0.14008837938308716,
+  "pick": 0.13792438805103302,
+  "oracle": 0.08676121383905411,
+  "chroma": 0.060006603598594666,
+  "gray_ratio": 0.12089434458570802,
+  "dup_ratio": 0.0024550635686102587
+ },
+ "baseline": {
+  "mean": 0.17123922515089085,
+  "nn": 0.14817855486038226
+ },
+ "model_ddb": {
+  "top1": 0.13982680439949036,
+  "pick": 0.13752463459968567,
+  "oracle": 0.08638510853052139,
+  "chroma": 0.059484776109457016,
+  "gray_ratio": 0.1188768115942029,
+  "dup_ratio": 0.00018115942028985507
+ },
+ "baseline_ddb": {
+  "mean": 0.1688469067337184,
+  "nn": 0.1477256047951282
+ },
+ "model_llm": {
+  "top1": 0.15781328082084656,
+  "pick": 0.15696942806243896,
+  "oracle": 0.10521246492862701,
+  "chroma": 0.06797027587890625,
+  "gray_ratio": 0.16,
+  "dup_ratio": 0.0
+ },
+ "baseline_llm": {
+  "mean": 0.22637707515813532,
+  "nn": 0.18852413004611693
+ },
+ "model_llm-color": {
+  "top1": 0.14304131269454956,
+  "pick": 0.14564281702041626,
+  "oracle": 0.0964621976017952,
+  "chroma": 0.07703136652708054,
+  "gray_ratio": 0.1853968253968254,
+  "dup_ratio": 0.08253968253968254
+ },
+ "baseline_llm-color": {
+  "mean": 0.2448982351598896,
+  "nn": 0.15698418257215174
+ },
+ "model_local": {
+  "top1": 0.1935301423072815,
+  "pick": 0.19129803776741028,
+  "oracle": 0.11100976169109344,
+  "chroma": 0.06797027587890625,
+  "gray_ratio": 0.16,
+  "dup_ratio": 0.0
+ },
+ "baseline_local": {
+  "mean": 0.24143423090436578,
+  "nn": 0.19550803777647122
+ },
+ "args": {
+  "name": "mlp-v2-color5",
+  "heads": 8,
+  "dim": 64,
+  "hidden": 256,
+  "vocab": 20000,
+  "buckets": 8192,
+  "epochs": 25,
+  "bs": 128,
+  "lr": 0.002,
+  "seed": 0,
+  "ce": 0.1,
+  "chroma_alpha": 0.5,
+  "extra": [
+   "data/out/dataset/train-color.jsonl",
+   "data/out/dataset/train-color.jsonl",
+   "data/out/dataset/train-color.jsonl",
+   "data/out/dataset/train-color.jsonl"
+  ],
+  "device": "cpu"
+ },
+ "params": 1808448,
+ "weights_bytes": 3616896,
+ "json_bytes": 198214
+}

@@ -1,0 +1,95 @@
+doctype html
+html
+  head
+    meta(charset="utf-8")
+    meta(name="viewport",content="width=device-width,initial-scale=1")
+    title Palette QA
+    +css([{name: "bootstrap", path: "css/bootstrap.min.css"}])
+    style(type="text/css"): :stylus
+      body
+        background: #f7f7f5
+        font-size: 13px
+      .tabs .btn
+        margin-right: .25em
+      .card-item
+        background: #fff
+        border-radius: 6px
+        padding: 8px
+        margin-bottom: 12px
+        box-shadow: 0 1px 2px rgba(0,0,0,.08)
+      .thumb
+        width: 100%
+        aspect-ratio: 1
+        object-fit: cover
+        border-radius: 4px
+        background: #eee
+      .pal
+        display: flex
+        height: 22px
+        border-radius: 4px
+        overflow: hidden
+        margin-top: 4px
+        cursor: pointer
+        > div
+          flex: 1 1 0
+          min-width: 6px
+      .pal-label
+        font-size: 10px
+        color: #888
+        margin-top: 4px
+      .text
+        font-weight: 600
+        margin-top: 6px
+        word-break: break-word
+      .raw
+        color: #999
+        font-size: 11px
+        max-height: 3.2em
+        overflow: hidden
+      .concept
+        background: #fff
+        border-radius: 6px
+        padding: 12px
+        margin-bottom: 16px
+      .concept .cols
+        display: grid
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr))
+        gap: 12px
+      .grid
+        display: grid
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))
+        gap: 12px
+      table.stats td, table.stats th
+        padding: 2px 10px
+        text-align: right
+      table.stats td:first-child, table.stats th:first-child
+        text-align: left
+      .toast-copy
+        position: fixed
+        bottom: 16px
+        right: 16px
+        background: #333
+        color: #fff
+        padding: 6px 12px
+        border-radius: 4px
+        display: none
+  body
+    .container-fluid.py-3
+      h4 Palette QA
+      .text-muted.mb-2#counts
+      .tabs.mb-3
+        each t in [["stats","指標"],["ddb","DiffusionDB"],["local","本地生成 vs LLM"],["bench","生圖 benchmark"]]
+          button.btn.btn-sm.btn-outline-dark(data-tab=t[0])= t[1]
+      .mb-2
+        label.mr-2 主色盤萃取器
+        select#extractor.custom-select.custom-select-sm(style="width:auto")
+          option(value="salient-v2") salient-v2
+          option(value="kmeans-v1") kmeans-v1
+          option(value="mediancut") mediancut
+          option(value="all") 全部並列
+        label.ml-3.mr-1
+          input#weighted(type="checkbox",checked)
+          |  依權重顯示寬度
+      #view
+    .toast-copy#toast
+    script(src="/js/qa.js")

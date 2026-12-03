@@ -1,0 +1,90 @@
+train 99522 val 11110 test 11405 | vocab 18263 buckets 8192 | params 1808448 ( fp16 3.62 MB )
+ep   0  loss 0.2159  val top1 0.1549 pick 0.1580 oracle 0.1121 chroma 0.058 gray 0.20  15s
+ep   5  loss 0.2106  val top1 0.1539 pick 0.1453 oracle 0.0863 chroma 0.065 gray 0.13  92s
+ep  10  loss 0.2034  val top1 0.1490 pick 0.1459 oracle 0.0871 chroma 0.061 gray 0.14  170s
+ep  15  loss 0.1938  val top1 0.1494 pick 0.1467 oracle 0.0876 chroma 0.058 gray 0.18  248s
+ep  20  loss 0.1855  val top1 0.1491 pick 0.1470 oracle 0.0882 chroma 0.056 gray 0.20  325s
+ep  24  loss 0.1832  val top1 0.1493 pick 0.1472 oracle 0.0883 chroma 0.056 gray 0.21  388s
+{
+ "model": {
+  "top1": 0.14008837938308716,
+  "pick": 0.13792438805103302,
+  "oracle": 0.08676121383905411,
+  "chroma": 0.060006603598594666,
+  "gray_ratio": 0.12089434458570802,
+  "dup_ratio": 0.0024550635686102587
+ },
+ "baseline": {
+  "mean": 0.17123922515089085,
+  "nn": 0.14817855486038226
+ },
+ "model_ddb": {
+  "top1": 0.13982680439949036,
+  "pick": 0.13752463459968567,
+  "oracle": 0.08638510853052139,
+  "chroma": 0.059484776109457016,
+  "gray_ratio": 0.1188768115942029,
+  "dup_ratio": 0.00018115942028985507
+ },
+ "baseline_ddb": {
+  "mean": 0.1688469067337184,
+  "nn": 0.1477256047951282
+ },
+ "model_llm": {
+  "top1": 0.15781328082084656,
+  "pick": 0.15696942806243896,
+  "oracle": 0.10521246492862701,
+  "chroma": 0.06797027587890625,
+  "gray_ratio": 0.16,
+  "dup_ratio": 0.0
+ },
+ "baseline_llm": {
+  "mean": 0.22637707515813532,
+  "nn": 0.18852413004611693
+ },
+ "model_llm-color": {
+  "top1": 0.14304131269454956,
+  "pick": 0.14564281702041626,
+  "oracle": 0.0964621976017952,
+  "chroma": 0.07703136652708054,
+  "gray_ratio": 0.1853968253968254,
+  "dup_ratio": 0.08253968253968254
+ },
+ "baseline_llm-color": {
+  "mean": 0.2448982351598896,
+  "nn": 0.15698418257215174
+ },
+ "model_local": {
+  "top1": 0.1935301423072815,
+  "pick": 0.19129803776741028,
+  "oracle": 0.11100976169109344,
+  "chroma": 0.06797027587890625,
+  "gray_ratio": 0.16,
+  "dup_ratio": 0.0
+ },
+ "baseline_local": {
+  "mean": 0.24143423090436578,
+  "nn": 0.19550803777647122
+ }
+}
+exported 3.62 MB weights + 0.20 MB vocab json
+forest                           #655F10 #2F3100 #789E68 #736E2F #4C4900
+ocean                            #BCD6CD #6798C3 #008C86 #009C80 #FDE9F3
+sunset                           #E66C2C #A96847 #7F472B #A5692C #B4975A
+lemon                            #FFB4A4 #F3FFC9 #DAA374 #DCFFFF #DFFA33
+coffee shop                      #B05671 #D5DDA4 #4F262C #F2F3CE #CBA871
+cyberpunk city at night          #B16178 #441C2D #A34C71 #603154 #744265
+quiet autumn morning in kyoto    #BA793C #602D1E #B55A22 #7D3D27 #835837
+trustworthy healthcare brand     #949674 #F7F8CB #BCB896 #D9E5C2 #B8D9AF
+pastel spring wedding            #C09C55 #FFF6E0 #E4B792 #F4E3A7 #D1D6BC
+dark gothic cathedral            #9B6D5C #171D0E #8A543A #403522 #5A4C0E
+neon pink and teal               #D7C1C5 #705782 #ED7299 #B4577F #7496D9
+navy and gold luxury             #C9D76A #2B2829 #121712 #FFED8F #FFFFE9
+calm                             #B9945E #8A7772 #E4D293 #C28A94 #6B81C3
+anger                            #E95100 #3D2500 #DB0000 #842900 #A24700
+nostalgia                        #B67D58 #F5F2DA #CBA98C #ECD7AC #CDC8B1
+skin tone                        #514D40 #112224 #907571 #646053 #263733
+portrait of a woman              #8E605D #412F31 #1D111B #D0AB9A #DFD1AA
+nude beige fashion               #928C5B #E9DEA0 #BBA379 #CDC5AB #C7BD9D
+volcanic                         #52343B #191619 #9B5E69 #5E4255 #282833
+snowy pine forest at dawn        #B7B884 #463F3A #899969 #565F41 #74755C

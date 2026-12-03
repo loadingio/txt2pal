@@ -1,0 +1,63 @@
+doctype html
+html
+  head
+    meta(charset="utf-8")
+    meta(name="viewport",content="width=device-width,initial-scale=1")
+    title txt2pal
+    link(rel="stylesheet",href="assets/lib/bootstrap/main/css/bootstrap.min.css")
+    style(type="text/css"): :stylus
+      body
+        background: #f7f7f5
+      .wrap
+        max-width: 720px
+        margin: 0 auto
+        padding: 32px 16px
+      .pal
+        display: flex
+        height: 96px
+        border-radius: 8px
+        overflow: hidden
+        margin: 16px 0 4px
+        > div
+          flex: 1 1 0
+          display: flex
+          align-items: flex-end
+          justify-content: center
+          padding-bottom: 6px
+          font: 12px monospace
+          cursor: pointer
+      .cand
+        display: flex
+        height: 20px
+        border-radius: 4px
+        overflow: hidden
+        margin-top: 6px
+        cursor: pointer
+        > div
+          flex: 1 1 0
+      .cand-row
+        display: flex
+        align-items: center
+        gap: 8px
+        > .cand
+          flex: 1 1 auto
+        > span
+          font: 11px monospace
+          color: #888
+          width: 3.5em
+          text-align: right
+  body
+    .wrap
+      h4 txt2pal
+      .text-muted.small.mb-3#info 載入中...
+      .input-group
+        input#text.form-control(placeholder="輸入文字, 如 quiet autumn morning in kyoto",value="quiet autumn morning in kyoto")
+        .input-group-append
+          button#gen.btn.btn-dark 產生
+          button#reroll.btn.btn-outline-dark 重抽
+      #main
+      .small.text-muted.mt-1 點色塊複製 HEX
+      .mt-4.small.text-muted 全部候選 ( 依機率 )
+      #cands
+    script(src="dist/index.js")
+    script(src="js/demo.js")

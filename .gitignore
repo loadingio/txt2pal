@@ -1,0 +1,16 @@
+/context/shared
+/node_modules
+/data/raw
+/data/out
+/data/qa
+/.venv
+/context/cached
+/web/static/assets/lib
+/web/static/qa
+/web/static/**/*.html
+/web/static/css
+__pycache__
+.DS_Store
+/web/.view
+/models/*.pt
+/models/web
